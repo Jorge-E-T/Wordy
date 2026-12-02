@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1a1033">
+<meta name="description" content="Wordy — a beautiful word-guessing game with 100,000+ words, daily puzzles, endless play, trophies and prize chests.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wordy">
+<title>Wordy</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="aurora">
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<div id="app">
+  <header class="topbar">
+    <div class="tb-side">
+      <button class="icon-btn" id="btn-help" aria-label="How to play" title="How to play">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.4"/><circle cx="12" cy="17.2" r=".6" class="fill"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-trophies" aria-label="Trophies" title="Trophies">
+        <svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4M17 6h2.5a2.5 2.5 0 0 1-2.6 4M12 14v3M8.5 20h7M9.5 17h5v3h-5z"/></svg>
+      </button>
+    </div>
+    <h1 class="logo" aria-label="Wordy">
+      <span>W</span><span>O</span><span>R</span><span>D</span><span>Y</span>
+    </h1>
+    <div class="tb-side right">
+      <button class="icon-btn" id="btn-stats" aria-label="Statistics" title="Statistics">
+        <svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-shop" aria-label="Prize shop" title="Prize shop">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 13h17M12 9v11M12 9c-1.5-3-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3 5.5-4 5.5-1.5S14 9 12 9z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-settings" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="seg" id="mode-seg" role="tablist" aria-label="Game mode">
+      <button data-mode="daily" role="tab">Daily</button>
+      <button data-mode="endless" role="tab">Endless</button>
+    </div>
+    <div class="len-pills" id="len-pills" aria-label="Word length"></div>
+    <div class="wallet">
+      <span class="chip" id="chip-coins" title="Coins"><i>🪙</i><b id="coins">0</b></span>
+      <span class="chip" id="chip-hints" title="Hint tokens"><i>💡</i><b id="hints">0</b></span>
+      <span class="chip lvl" id="chip-level" title="Level"><i>⭐</i><b id="level">1</b></span>
+    </div>
+  </nav>
+
+  <div class="subline" id="subline"></div>
+
+  <main class="board-wrap" id="board-wrap">
+    <div class="board" id="board" aria-live="polite"></div>
+  </main>
+
+  <div class="hintbar" id="hintbar">
+    <button class="hint-btn" id="hint-reveal"><span>💡</span> Reveal a letter</button>
+    <button class="hint-btn" id="hint-clear"><span>🧹</span> Clear 3 keys</button>
+  </div>
+
+  <section class="keyboard" id="keyboard" aria-label="Keyboard"></section>
+</div>
+
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+<div class="toasts bottom" id="toasts-b" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Modal shell -->
+<div class="modal-back" id="modal-back" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-x" id="modal-x" aria-label="Close">✕</button>
+    <h2 id="modal-title"></h2>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
